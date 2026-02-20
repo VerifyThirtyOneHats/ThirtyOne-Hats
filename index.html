@@ -22,7 +22,7 @@
             overflow: hidden;
         }
 
-        /* Fondo con compatibilidad Safari/Chrome */
+        /* Fondo */
         .background {
             position: fixed;
             top: 0;
@@ -45,7 +45,7 @@
             z-index: 100;
         }
 
-        /* Contenedor de la gorra (85% de ancho) */
+        /* Contenedor de la gorra al 85% */
         .product-container {
             position: absolute;
             top: 40%; 
@@ -67,7 +67,7 @@
             -webkit-filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8));
         }
 
-        /* Panel inferior traslúcido */
+        /* Panel inferior */
         .bottom-container {
             position: absolute;
             bottom: 40px;
@@ -91,7 +91,6 @@
             margin-bottom: 12px;
         }
 
-        /* Estilo para pin.png */
         .seal-img {
             width: 75px; 
             height: auto;
@@ -136,28 +135,33 @@
         
         <img src="pin.png" alt="" class="seal-img">
         
-        <div class="scan-text">Número de escaneos: <span id="counter">1</span></div>
+        <div class="scan-text">Número de escaneos: <span id="counter">--</span></div>
         
         <a href="#" class="btn-about">Acerca de ThirtyOne</a>
     </div>
 
     <script>
-        function updateCounter() {
-            const STORAGE_KEY = 'v99'; // Mantenemos v99
+        // Esta función se ejecuta de inmediato sin esperar a que carguen las fotos pesadas
+        document.addEventListener('DOMContentLoaded', function() {
+            const STORAGE_KEY = 'v99';
+            const counterElement = document.getElementById('counter');
+            
             try {
                 let count = localStorage.getItem(STORAGE_KEY);
+                
                 if (count === null) {
                     count = 1;
                 } else {
                     count = parseInt(count) + 1;
                 }
+                
                 localStorage.setItem(STORAGE_KEY, count);
-                document.getElementById('counter').innerText = count;
+                counterElement.innerText = count;
             } catch (e) {
-                console.warn("Error de acceso a LocalStorage");
+                console.error("Error con LocalStorage:", e);
+                counterElement.innerText = "1";
             }
-        }
-        window.onload = updateCounter;
+        });
     </script>
 </body>
 </html>
