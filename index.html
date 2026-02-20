@@ -22,7 +22,7 @@
             overflow: hidden;
         }
 
-        /* Fondo */
+        /* Fondo con compatibilidad Safari/Chrome */
         .background {
             position: fixed;
             top: 0;
@@ -45,7 +45,7 @@
             z-index: 100;
         }
 
-        /* Gorra al 85% */
+        /* Contenedor de la gorra (85% de ancho) */
         .product-container {
             position: absolute;
             top: 40%; 
@@ -67,7 +67,7 @@
             -webkit-filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8));
         }
 
-        /* Panel inferior */
+        /* Panel inferior traslúcido */
         .bottom-container {
             position: absolute;
             bottom: 40px;
@@ -91,7 +91,7 @@
             margin-bottom: 12px;
         }
 
-        /* Ajuste para logoo.png */
+        /* Estilo para pin.png */
         .seal-img {
             width: 75px; 
             height: auto;
@@ -134,7 +134,7 @@
     <div class="bottom-container">
         <div class="auth-text">Producto auténtico de ThirtyOne</div>
         
-        <img src="logoo.png" alt="" class="seal-img">
+        <img src="pin.png" alt="" class="seal-img">
         
         <div class="scan-text">Número de escaneos: <span id="counter">1</span></div>
         
@@ -143,7 +143,7 @@
 
     <script>
         function updateCounter() {
-            const STORAGE_KEY = 'v99';
+            const STORAGE_KEY = 'v99'; // Mantenemos v99
             try {
                 let count = localStorage.getItem(STORAGE_KEY);
                 if (count === null) {
@@ -154,7 +154,7 @@
                 localStorage.setItem(STORAGE_KEY, count);
                 document.getElementById('counter').innerText = count;
             } catch (e) {
-                console.warn("Storage error");
+                console.warn("Error de acceso a LocalStorage");
             }
         }
         window.onload = updateCounter;
